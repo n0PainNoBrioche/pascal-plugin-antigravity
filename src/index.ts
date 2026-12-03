@@ -50,9 +50,3 @@ export {
   buildSceneContextPromptPrefix,
   extractSceneIdFromPathname,
 } from './scene-prompt'
-export {
-  SKETCHFAB_PANEL_ID,
-  SKETCHFAB_PLUGIN_ID,
-  sketchfabHostPanel,
-  sketchfabPlugin,
-} from './sketchfab/plugin'

@@ -694,4 +694,3 @@ export {
   isPascalMutatingTool,
   parseAntigravityStreamLine,
 } from './stream-parser.ts'
-export { handleSketchfabRequest } from '../sketchfab/server.ts'

@@ -23,20 +23,15 @@ if [ -d /app/skills ]; then
   cp -rf /app/skills/* "${GEMINI_DIR}/config/skills/"
 fi
 
-# Seed or update Pascal + Sketchfab MCP config
+# Seed or update Pascal MCP config
 MCP_CONFIG="${GEMINI_DIR}/config/mcp_config.json"
-if [ ! -f "${MCP_CONFIG}" ] || ! grep -q 'pascal-mcp-stdio.mjs' "${MCP_CONFIG}" || ! grep -q 'sketchfab-mcp.mjs' "${MCP_CONFIG}"; then
+if [ ! -f "${MCP_CONFIG}" ] || ! grep -q 'pascal-mcp-stdio.mjs' "${MCP_CONFIG}" || grep -q 'sketchfab-mcp.mjs' "${MCP_CONFIG}"; then
   cat > "${MCP_CONFIG}" <<'JSON'
 {
   "mcpServers": {
     "pascal": {
       "command": "node",
       "args": ["/app/src/bridge/pascal-mcp-stdio.mjs"],
-      "disabled": false
-    },
-    "sketchfab": {
-      "command": "node",
-      "args": ["/app/src/bridge/sketchfab-mcp.mjs"],
       "disabled": false
     }
   }
