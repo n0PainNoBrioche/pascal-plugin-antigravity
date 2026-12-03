@@ -42,7 +42,7 @@ const DEFAULT_SETTINGS: AntigravityPluginSettings = {
   mode: 'host',
   bridgeUrl: DEFAULT_BRIDGE_URL,
   bridgeToken: '',
-  model: '',
+  model: 'gemini-4-hydrogen-medium',
   skipPermissions: true,
   includeSceneContext: true,
   autoReloadScene: true,
@@ -976,7 +976,7 @@ export default function AntigravityChatPanel() {
               <input
                 className="w-full rounded-lg border border-sidebar-border bg-sidebar px-2 py-1.5 font-mono text-[11px] text-sidebar-foreground outline-none"
                 onChange={(e) => updateSettings({ model: e.target.value })}
-                placeholder="Défaut"
+                placeholder="gemini-4-hydrogen-medium"
                 type="text"
                 value={settings.model}
               />
