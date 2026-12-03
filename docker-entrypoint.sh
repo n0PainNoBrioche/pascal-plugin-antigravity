@@ -17,9 +17,10 @@ if [ ! -L /root/.pascal ]; then
   ln -s /data/pascal /root/.pascal
 fi
 
-# Seed/sync bundled Pascal skills (architecte, pascal-3d, furniture-fit)
+# Seed/sync bundled Pascal skills (architect, pascal-3d, furniture-fit)
 if [ -d /app/skills ]; then
   mkdir -p "${GEMINI_DIR}/config/skills"
+  rm -rf "${GEMINI_DIR}/config/skills/architecte"
   cp -rf /app/skills/* "${GEMINI_DIR}/config/skills/"
 fi
 

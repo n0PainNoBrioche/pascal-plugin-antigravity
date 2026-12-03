@@ -53,8 +53,8 @@ export function resolveArchitecteSkillPath(options: AntigravityRunnerOptions = {
     process.env.ANTIGRAVITY_PASCAL_GEMINI_HOME ??
     path.join(homedir(), '.gemini')
   const candidates = [
-    path.join(geminiHome, 'config', 'skills', 'architecte', 'SKILL.md'),
-    path.join(homedir(), '.agents', 'skills', 'architecte', 'SKILL.md'),
+    path.join(geminiHome, 'config', 'skills', 'pascal-3d', 'SKILL.md'),
+    path.join(homedir(), '.agents', 'skills', 'pascal-3d', 'SKILL.md'),
   ]
   for (const candidate of candidates) {
     if (existsSync(candidate)) return candidate

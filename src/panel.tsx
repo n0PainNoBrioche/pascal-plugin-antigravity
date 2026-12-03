@@ -1024,7 +1024,7 @@ export default function AntigravityChatPanel() {
                 onChange={(e) => updateSettings({ useArchitecteSkill: e.target.checked })}
                 type="checkbox"
               />
-              <span>Skill architecte actif par défaut</span>
+              <span>Skills Pascal actifs (pascal-3d, architect, furniture-fit)</span>
             </label>
             <label className="flex cursor-pointer items-center gap-2">
               <input
@@ -1402,9 +1402,9 @@ export default function AntigravityChatPanel() {
               {settings.useArchitecteSkill && (
                 <span
                   className="shrink-0 rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[9px] text-emerald-400"
-                  title="Skill architecte appliqué automatiquement"
+                  title="Skills Pascal appliqués automatiquement (pascal-3d, architect, furniture-fit)"
                 >
-                  $architecte
+                  $pascal-3d
                 </span>
               )}
               <span className="truncate font-mono text-[10px] text-sidebar-foreground/45">

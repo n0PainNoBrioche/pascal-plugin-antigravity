@@ -46,14 +46,14 @@ export function buildSceneContextPromptPrefix(
   const blocks: string[] = []
 
   if (opts.isFirstTurn && opts.useArchitecteSkill !== false) {
-    const skillLines = ['[Default Skill: architecte]']
+    const skillLines = ['[Default Skill: pascal-3d]']
     if (opts.architecteSkillPath) {
       skillLines.push(
-        `Before performing architectural modeling, furnishing, finishing, or floorplan analysis, read and follow the \`architecte\` skill at: ${opts.architecteSkillPath}`,
+        `Before performing architectural modeling, furnishing, finishing, or floorplan analysis in Pascal, read and follow the \`pascal-3d\` skill at: ${opts.architecteSkillPath} (also use the bundled \`furniture-fit\` and \`architect\` skills when relevant).`,
       )
     } else {
       skillLines.push(
-        'Apply the `architecte` skill workflow by default: calibrate 2D floorplans accurately, build walls/openings/zones via the `pascal` MCP, apply finishes/skirting/wet-room tiling, call `design_brief` before furnishing with collision-free procedural designs (`place_design`), verify with `verify_scene` and `check_collisions`, and save with `save_scene`.',
+        'Apply the official Pascal skills (`pascal-3d`, `architect`, `furniture-fit`): use the `pascal` MCP semantic tools directly, design_brief/place_design for furnishing, verify with `verify_scene` and `check_collisions`, and save with `save_scene`.',
       )
     }
     skillLines.push('[/Default Skill]')

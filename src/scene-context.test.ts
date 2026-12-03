@@ -50,11 +50,11 @@ describe('scene-context helpers', () => {
     expect(prefix).not.toContain('Instructions:')
   })
 
-  it('includes default architecte skill and attached image file paths', () => {
+  it('includes default pascal-3d skill and attached image file paths', () => {
     const prefix = buildSceneContextPromptPrefix(null, {
       isFirstTurn: true,
       useArchitecteSkill: true,
-      architecteSkillPath: '/home/user/.gemini/config/skills/architecte/SKILL.md',
+      architecteSkillPath: '/home/user/.gemini/config/skills/pascal-3d/SKILL.md',
       savedAttachments: [
         {
           name: 'plan-2d.png',
@@ -64,8 +64,8 @@ describe('scene-context helpers', () => {
       ],
     })
 
-    expect(prefix).toContain('[Default Skill: architecte]')
-    expect(prefix).toContain('/home/user/.gemini/config/skills/architecte/SKILL.md')
+    expect(prefix).toContain('[Default Skill: pascal-3d]')
+    expect(prefix).toContain('/home/user/.gemini/config/skills/pascal-3d/SKILL.md')
     expect(prefix).toContain('[Attached Files]')
     expect(prefix).toContain('/tmp/uploads/123-plan-2d.png')
     expect(prefix).toContain('read_file')
