@@ -19,7 +19,6 @@ import {
 import type {
   AntigravityAuthCompleteResponse,
   AntigravityAuthStartResponse,
-  AntigravityEffort,
   AntigravityHealthResponse,
   AntigravityModelsResponse,
   AntigravitySessionSnapshot,
@@ -41,11 +40,6 @@ const ALLOWED_ATTACHMENT_MIME_TYPES = new Map<string, string>([
 ])
 const MAX_ATTACHMENT_BYTES = 15 * 1024 * 1024
 const MAX_ATTACHMENTS_PER_MESSAGE = 6
-const MODEL_EFFORT_SUFFIX_RE = /-(?:low|medium|high|xhigh|max)$/i
-
-export function modelEncodesEffort(model: string): boolean {
-  return MODEL_EFFORT_SUFFIX_RE.test(model.trim())
-}
 
 export function resolveArchitecteSkillPath(options: AntigravityRunnerOptions = {}): string | null {
   const geminiHome =
@@ -133,7 +127,6 @@ interface PersistentSession {
   child: ChildProcessWithoutNullStreams
   conversationId: string | null
   model: string
-  effort: AntigravityEffort | ''
   skipPermissions: boolean
   turnsSent: number
   stdoutBuffer: string
@@ -515,10 +508,6 @@ export class AntigravitySessionManager {
     }
 
     const model = (payload.model ?? '').trim()
-    // Many Antigravity models already encode their effort level in the model ID
-    // (e.g. `gemini-4-neon-medium`). Passing `--effort` alongside them causes a CLI conflict.
-    const effort: AntigravityEffort | '' =
-      model && modelEncodesEffort(model) ? '' : (payload.effort ?? '')
     const skipPermissions = payload.skipPermissions ?? true
 
     const args = ['--input-format', 'stream-json', '--output-format', 'stream-json']
@@ -527,9 +516,6 @@ export class AntigravitySessionManager {
     }
     if (model) {
       args.push('--model', model)
-    }
-    if (effort) {
-      args.push('--effort', effort)
     }
     if (payload.conversationId) {
       args.push('--conversation', payload.conversationId)
@@ -547,7 +533,6 @@ export class AntigravitySessionManager {
       child,
       conversationId: payload.conversationId ?? null,
       model,
-      effort,
       skipPermissions,
       turnsSent: 0,
       stdoutBuffer: '',
@@ -758,8 +743,6 @@ export class AntigravitySessionManager {
   ): Promise<void> {
     let session = this.sessions.get(payload.sessionId)
     const desiredModel = (payload.model ?? '').trim()
-    const desiredEffort: AntigravityEffort | '' =
-      desiredModel && modelEncodesEffort(desiredModel) ? '' : (payload.effort ?? '')
     const desiredSkip = payload.skipPermissions ?? true
 
     // Respawn cleanly if settings changed or previous process exited.
@@ -768,7 +751,6 @@ export class AntigravitySessionManager {
       (session.child.killed ||
         session.child.exitCode !== null ||
         session.model !== desiredModel ||
-        session.effort !== desiredEffort ||
         session.skipPermissions !== desiredSkip)
     ) {
       const priorConversation = session.conversationId

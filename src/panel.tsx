@@ -23,7 +23,6 @@ import {
 } from './scene-context'
 import { MarkdownContent } from './markdown'
 import type {
-  AntigravityEffort,
   AntigravityHealthResponse,
   AntigravityPluginSettings,
   AntigravitySseEvent,
@@ -44,7 +43,6 @@ const DEFAULT_SETTINGS: AntigravityPluginSettings = {
   bridgeUrl: DEFAULT_BRIDGE_URL,
   bridgeToken: '',
   model: '',
-  effort: 'high',
   skipPermissions: true,
   includeSceneContext: true,
   autoReloadScene: true,
@@ -107,13 +105,6 @@ function loadSettings(): AntigravityPluginSettings {
       ...DEFAULT_SETTINGS,
       ...parsed,
       mode: parsed.mode === 'bridge' ? 'bridge' : 'host',
-      effort:
-        parsed.effort === 'low' ||
-        parsed.effort === 'medium' ||
-        parsed.effort === 'high' ||
-        parsed.effort === 'max'
-          ? parsed.effort
-          : 'high',
     }
   } catch {
     return DEFAULT_SETTINGS
@@ -757,8 +748,6 @@ export default function AntigravityChatPanel() {
         })
       }
 
-      const modelHasEmbeddedEffort = /-(?:low|medium|high|xhigh|max)$/i.test(settings.model.trim())
-
       try {
         await streamAntigravityChat(
           settings,
@@ -767,7 +756,6 @@ export default function AntigravityChatPanel() {
             prompt,
             conversationId,
             model: settings.model || undefined,
-            effort: modelHasEmbeddedEffort ? undefined : settings.effort,
             skipPermissions: settings.skipPermissions,
             useArchitecteSkill: settings.useArchitecteSkill,
             attachments: attachmentPayload.length > 0 ? attachmentPayload : undefined,
@@ -959,62 +947,40 @@ export default function AntigravityChatPanel() {
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-2">
-            <div>
-              <div className="mb-1 flex items-center justify-between">
-                <label className="text-[10px] text-sidebar-foreground/60">Modèle</label>
-                <button
-                  className="text-[10px] text-sidebar-foreground/60 underline hover:text-sidebar-foreground"
-                  disabled={loadingModels}
-                  onClick={() => void handleLoadModels()}
-                  type="button"
-                >
-                  {loadingModels ? '…' : 'Lister'}
-                </button>
-              </div>
-              {availableModels.length > 0 ? (
-                <select
-                  className="w-full rounded-lg border border-sidebar-border bg-sidebar px-2 py-1.5 text-[11px] text-sidebar-foreground outline-none"
-                  onChange={(e) => updateSettings({ model: e.target.value })}
-                  value={settings.model}
-                >
-                  <option value="">Défaut Antigravity</option>
-                  {availableModels.map((model) => (
-                    <option key={model} value={model}>
-                      {model}
-                    </option>
-                  ))}
-                </select>
-              ) : (
-                <input
-                  className="w-full rounded-lg border border-sidebar-border bg-sidebar px-2 py-1.5 font-mono text-[11px] text-sidebar-foreground outline-none"
-                  onChange={(e) => updateSettings({ model: e.target.value })}
-                  placeholder="Défaut"
-                  type="text"
-                  value={settings.model}
-                />
-              )}
+          <div>
+            <div className="mb-1 flex items-center justify-between">
+              <label className="text-[10px] text-sidebar-foreground/60">Modèle</label>
+              <button
+                className="text-[10px] text-sidebar-foreground/60 underline hover:text-sidebar-foreground"
+                disabled={loadingModels}
+                onClick={() => void handleLoadModels()}
+                type="button"
+              >
+                {loadingModels ? '…' : 'Lister'}
+              </button>
             </div>
-
-            <div>
-              <label className="mb-1 block text-[10px] text-sidebar-foreground/60">Effort</label>
-              {/-(?:low|medium|high|xhigh|max)$/i.test(settings.model.trim()) ? (
-                <div className="rounded-lg border border-sidebar-border/60 bg-sidebar/50 px-2 py-1.5 text-[11px] text-sidebar-foreground/50">
-                  Inclus dans le modèle
-                </div>
-              ) : (
-                <select
-                  className="w-full rounded-lg border border-sidebar-border bg-sidebar px-2 py-1.5 text-[11px] text-sidebar-foreground outline-none"
-                  onChange={(e) => updateSettings({ effort: e.target.value as AntigravityEffort })}
-                  value={settings.effort}
-                >
-                  <option value="low">Low</option>
-                  <option value="medium">Medium</option>
-                  <option value="high">High</option>
-                  <option value="max">Max</option>
-                </select>
-              )}
-            </div>
+            {availableModels.length > 0 ? (
+              <select
+                className="w-full rounded-lg border border-sidebar-border bg-sidebar px-2 py-1.5 text-[11px] text-sidebar-foreground outline-none"
+                onChange={(e) => updateSettings({ model: e.target.value })}
+                value={settings.model}
+              >
+                <option value="">Défaut Antigravity</option>
+                {availableModels.map((model) => (
+                  <option key={model} value={model}>
+                    {model}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input
+                className="w-full rounded-lg border border-sidebar-border bg-sidebar px-2 py-1.5 font-mono text-[11px] text-sidebar-foreground outline-none"
+                onChange={(e) => updateSettings({ model: e.target.value })}
+                placeholder="Défaut"
+                type="text"
+                value={settings.model}
+              />
+            )}
           </div>
 
           <div className="space-y-1.5 pt-0.5 text-[11px]">

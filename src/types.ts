@@ -1,13 +1,10 @@
 export type AntigravityConnectionMode = 'host' | 'bridge'
 
-export type AntigravityEffort = 'low' | 'medium' | 'high' | 'max'
-
 export interface AntigravityPluginSettings {
   mode: AntigravityConnectionMode
   bridgeUrl: string
   bridgeToken: string
   model: string
-  effort: AntigravityEffort
   skipPermissions: boolean
   includeSceneContext: boolean
   autoReloadScene: boolean
@@ -117,7 +114,6 @@ export interface ChatRequestPayload {
   prompt: string
   conversationId?: string | null
   model?: string
-  effort?: AntigravityEffort
   skipPermissions?: boolean
   useArchitecteSkill?: boolean
   attachments?: ChatAttachmentInput[]
